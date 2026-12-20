@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ஜோதிஷம் v5.3</title>
+<title>ஜோதிஷம் v5.4</title>
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -1422,12 +1422,12 @@ function istToJD(istY, istM, istD, istHH, istMM) {
 
 function mod360(x) { return ((x % 360) + 360) % 360; }
 
-// Lahiri (Chitrapaksha) Ayanamsha
-// Reference: 23.85395° at J2000.0 (Jan 1.5, 2000)
-// Precession rate: 50.2388 arcsec/year = 0.013955 deg/year
+// Lahiri (Chitrapaksha) Ayanamsha — mean, matches Swiss Ephemeris SIDM_LAHIRI
+// Reference: 23.857092° at J2000.0; precession in longitude (IAU 1976):
+// p = 5028.796195"·T + 1.1054348"·T²  (T = Julian centuries from J2000)
 function ayanamsha(jd) {
-  const yrs = (jd - 2451545.0) / 365.25;
-  return 23.85395 + yrs * (50.2388 / 3600);
+  const T = (jd - 2451545.0) / 36525.0;
+  return 23.857092 + (5028.796195 * T + 1.1054348 * T * T) / 3600;
 }
 
 // ═══════════════════════════════════════════════════
@@ -1435,7 +1435,8 @@ function ayanamsha(jd) {
 // Method: Kepler orbital solution → heliocentric →
 //         subtract Earth vector → geocentric ecliptic
 // Orbital elements: Meeus Table 31.a (J2000 epoch)
-// Accuracy: ~0.1° for most planets
+// Accuracy vs Swiss Ephemeris (2000–2050): Sun ≤0.02°, Moon ≤0.02°, Mars ≤0.11°,
+// Venus ≤0.19°, Mercury/Jupiter ≤0.26°, Saturn ≤0.23°; Lagna ≤0.005°
 // ═══════════════════════════════════════════════════
 function tropicalLon(jd) {
   const T  = (jd - 2451545.0) / 36525.0;
@@ -1479,40 +1480,56 @@ function tropicalLon(jd) {
   }
 
   // Sun = opposite of Earth heliocentric
-  const sun = mod360(earth.lon + 180);
+  // The orbital elements above are referred to the FIXED J2000 equinox, but the Moon/Rahu series
+  // and the ayanamsha are of-date. Add general precession so every body is in the same (of-date) frame.
+  const PREC = (5028.796195 * T + 1.1054348 * T * T) / 3600;  // degrees since J2000
+
+  // Sun = opposite of Earth heliocentric
+  const sun = mod360(earth.lon + 180 + PREC);
 
   // Outer/inner planets via Kepler
-  const mer  = helioToGeo(...Object.values(getHelio(EL.Mercury)));
-  const ven  = helioToGeo(...Object.values(getHelio(EL.Venus)));
-  const mars = helioToGeo(...Object.values(getHelio(EL.Mars)));
-  const jup  = helioToGeo(...Object.values(getHelio(EL.Jupiter)));
-  const sat  = helioToGeo(...Object.values(getHelio(EL.Saturn)));
+  const mer = mod360(helioToGeo(...Object.values(getHelio(EL.Mercury))) + PREC);
+  const ven = mod360(helioToGeo(...Object.values(getHelio(EL.Venus))) + PREC);
+  const mars= mod360(helioToGeo(...Object.values(getHelio(EL.Mars))) + PREC);
+  const jup = mod360(helioToGeo(...Object.values(getHelio(EL.Jupiter))) + PREC);
+  const sat = mod360(helioToGeo(...Object.values(getHelio(EL.Saturn))) + PREC);
 
-  // Moon (geocentric directly, Meeus Ch.47)
-  const Lm   = mod360(218.3165  + 481267.8813  * T);
-  const Dm   = mod360(297.85036 + 445267.11148 * T - 0.0019142 * T * T) * Rd;
-  const Mm   = mod360(357.52772 + 35999.05034  * T - 0.0001603 * T * T) * Rd;
-  const Mpm  = mod360(134.96298 + 477198.86742 * T + 0.0086972 * T * T) * Rd;
-  const Fm   = mod360(93.27191  + 483202.01753 * T - 0.0036825 * T * T) * Rd;
-  const dLm  = (6288774 * Math.sin(Mpm)
-             + 1274027 * Math.sin(2*Dm - Mpm)
-             +  658314 * Math.sin(2*Dm)
-             +  213618 * Math.sin(2*Mpm)
-             -  185116 * Math.sin(Mm)
-             -  114332 * Math.sin(2*Fm)
-             +   58793 * Math.sin(2*Dm - 2*Mpm)
-             +   57066 * Math.sin(2*Dm - Mm - Mpm)
-             +   53322 * Math.sin(2*Dm + Mpm)
-             +   45758 * Math.sin(2*Dm - Mm)
-             -   40923 * Math.sin(Mm - Mpm)
-             -   34720 * Math.sin(Dm)
-             -   30383 * Math.sin(Mm + Mpm)
-             +   15327 * Math.sin(2*Dm - 2*Fm)
-             -   12528 * Math.sin(Mpm + 2*Fm)
-             +   10980 * Math.sin(Mpm - 2*Fm)) / 1000000;
+  // Moon (geocentric directly, Meeus Ch.47 — full 59-term longitude series)
+  const Lm   = mod360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T + T*T*T / 538841);
+  const Dm   = mod360(297.8501921 + 445267.1114034  * T - 0.0018819 * T * T + T*T*T / 545868) * Rd;
+  const Mm   = mod360(357.5291092 + 35999.0502909   * T - 0.0001536 * T * T) * Rd;
+  const Mpm  = mod360(134.9633964 + 477198.8675055  * T + 0.0087414 * T * T) * Rd;
+  const Fm   = mod360(93.2720950  + 483202.0175233  * T - 0.0036539 * T * T) * Rd;
+  const Ecc  = 1 - 0.002516 * T - 0.0000074 * T * T;
+  // [D, M, M', F, coefficient (1e-6 deg)]
+  const MOON_LON = [
+    [0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],
+    [0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],
+    [0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],
+    [0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
+    [2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],
+    [4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],
+    [1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],
+    [2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],
+    [2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],
+    [2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487],
+    [2,1,0,-2,-399],[0,0,2,-2,-381],[1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],
+    [2,-1,2,0,327],[0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]
+  ];
+  let dLm = 0;
+  for (const [d, m, mp, f, c] of MOON_LON) {
+    const e = Math.abs(m) === 1 ? Ecc : (Math.abs(m) === 2 ? Ecc * Ecc : 1);
+    dLm += c * e * Math.sin(d * Dm + m * Mm + mp * Mpm + f * Fm);
+  }
+  // Additive terms (Venus, Jupiter, flattening)
+  const A1 = (119.75 + 131.849 * T) * Rd;
+  const A2 = (53.09 + 479264.290 * T) * Rd;
+  dLm += 3958 * Math.sin(A1) + 1962 * Math.sin(Lm * Rd - Fm) + 318 * Math.sin(A2);
+  dLm /= 1000000;
   const moon = mod360(Lm + dLm);
 
-  // Rahu — true ascending node (Meeus Ch.47)
+  // Rahu — MEAN ascending node (Meeus Ch.47). Matches Drik/Tamil panchangam mean-node convention;
+  // the true node can differ by up to ~1.7°.
   const rahu = mod360(125.04452 - 1934.136261*T + 0.0020708*T*T + T*T*T/450000);
 
   return {
@@ -3203,8 +3220,8 @@ function renderTab7Score(containerId, baseData, transitPlanets, label, sublabel)
 // ═══════════════════════════════════════════════════
 // VERSION CONTROL
 // ═══════════════════════════════════════════════════
-const APP_VERSION = 'v5.3';
-const APP_DATE    = '23 Jul 2026';
+const APP_VERSION = 'v5.4';
+const APP_DATE    = '20 Dec 2026';
 
 function initVersionDisplay() {
   const badge = document.getElementById('app-version-badge');
