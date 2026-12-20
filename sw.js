@@ -1,5 +1,5 @@
-// ஜோதிஷம் Service Worker — v5.4 (20 Dec 2026)
-const CACHE_VERSION = 'jyothisham-v5.4';
+// ஜோதிஷம் Service Worker — v5.5 (20 Dec 2026)
+const CACHE_VERSION = 'jyothisham-v5.5';
 const CORE = [
   '/Astro/index.html',
   '/Astro/manifest.json',

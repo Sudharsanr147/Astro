@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ஜோதிஷம் v5.4</title>
+<title>ஜோதிஷம் v5.5</title>
 
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
@@ -987,6 +987,99 @@ tbody tr:hover td { background: #13132A; }
   padding: 20px; background: var(--bg2); border-radius: 8px;
   border: 1px dashed var(--border);
 }
+
+/* ── PANCHANG POPUP ── */
+.pch-btn {
+  background: linear-gradient(135deg, #E8A020, #F5C842); color: #1a1000; border: none;
+  font-family: inherit; font-size: 10px; font-weight: 700; padding: 4px 8px;
+  border-radius: 10px; cursor: pointer; white-space: nowrap;
+}
+.pch-modal {
+  position: fixed; inset: 0; z-index: 600; background: #000000CC;
+  display: none; align-items: center; justify-content: center;
+}
+.pch-box {
+  width: min(94vw, 452px); height: min(90vh, 830px);
+  background: linear-gradient(160deg, #141428, #0E0E1E);
+  border: 1px solid var(--border-gold); border-radius: 18px;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 10px 40px #000; animation: pchPop 0.22s ease-out;
+}
+@keyframes pchPop { from { transform: scale(0.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.pch-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, #0A0A18, #161630); border-bottom: 1px solid var(--border-gold);
+}
+.pch-title { font-size: 14px; font-weight: 700; color: var(--gold-light); }
+.pch-date { font-size: 11px; color: var(--text); margin-top: 1px; }
+.pch-date b { color: var(--gold); font-weight: 600; }
+.pch-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.pch-actions span {
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border-radius: 50%; color: var(--text-dim); font-size: 15px; cursor: pointer;
+}
+.pch-body { flex: 1; overflow-y: auto; padding: 7px 9px 8px; display: flex; flex-direction: column; gap: 5px; }
+.pch-body::-webkit-scrollbar { width: 3px; }
+.pch-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.pch-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 5px 10px 6px; }
+.pch-hero { background: linear-gradient(135deg, #1D1738, #141428); border: 1px solid var(--border-gold); }
+.pch-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.pch-lbl { font-size: 9.5px; color: var(--text-dim); letter-spacing: 0.3px; margin-bottom: 1px; }
+.pch-big { font-size: 17px; font-weight: 700; color: var(--gold-light); line-height: 1.3; }
+.pch-mid { font-size: 14px; font-weight: 700; color: var(--gold-light); line-height: 1.3; }
+.pch-sub { font-size: 11px; color: var(--text); line-height: 1.45; }
+.pch-dim { color: var(--text-dim); }
+.pch-acc { color: var(--lagna); }
+.pch-bar { height: 5px; background: #24243C; border-radius: 3px; margin: 4px 0 4px; overflow: hidden; }
+.pch-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 3px; }
+.pch-next { font-size: 11.5px; color: var(--text); background: #00000033; border-radius: 7px; padding: 5px 8px; margin-top: 4px; line-height: 1.45; }
+.pch-next b { color: var(--gold-light); }
+.pch-pada { display: inline-block; font-size: 10px; font-weight: 600; color: var(--bg); background: var(--gold); border-radius: 8px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+.pch-chip { display: inline-block; font-size: 9px; padding: 1px 6px; border-radius: 8px; margin-left: 4px; vertical-align: middle; font-weight: 600; }
+.chip-now  { background: #FF444422; color: #FF8080; border: 1px solid #FF444466; }
+.chip-soon { background: #44FF8822; color: #66EE99; border: 1px solid #44FF8855; }
+.chip-past { background: #88887718; color: #888877; border: 1px solid #33334A; }
+.pch-sec { font-size: 12px; font-weight: 700; color: var(--gold); margin: 1px 0 0; display: flex; align-items: center; gap: 6px; }
+.pch-sec::after { content: ''; flex: 1; height: 1px; background: var(--border-gold); }
+.pch-mh { font-size: 10.5px; font-weight: 700; color: var(--lagna); margin: 3px 0 0; }
+.pch-fest { display: grid; grid-template-columns: 76px 1fr auto; gap: 6px; align-items: center; padding: 2px 0; border-bottom: 1px solid #1E1E34; font-size: 12px; }
+.pch-fest:last-child { border-bottom: none; }
+.pch-fd { font-size: 10.5px; color: var(--degree); font-weight: 600; white-space: nowrap; }
+.pch-fn { color: var(--text); font-weight: 500; }
+.pch-fc { font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+.pch-fest.today { background: #E8A02018; border-radius: 6px; padding-left: 4px; padding-right: 4px; margin: 0 -4px; }
+.pch-fest.today .pch-fn { color: var(--gold-light); font-weight: 700; }
+.pch-fest.today .pch-fc { color: var(--gold); font-weight: 700; }
+.pch-vr { font-size: 10.5px; line-height: 1.5; color: var(--text-dim); }
+.pch-vr b { color: var(--text); font-weight: 600; }
+.pch-foot { font-size: 9px; color: var(--text-dim); text-align: center; padding-top: 2px; }
+
+/* keep header on one line with the extra button */
+.hdr-right { gap: 6px !important; }
+.hdr-right .now-badge, .hdr-right .install-icon-btn { white-space: nowrap; }
+.hdr > div:first-child { min-width: 0; }
+
+/* tabs + personal tab */
+.pch-tabs { display: flex; gap: 6px; padding: 6px 9px 0; flex-shrink: 0; }
+.pch-tabs button { flex: 1; font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 0; border-radius: 9px;
+  background: var(--bg3); color: var(--text-dim); border: 1px solid var(--border); cursor: pointer; }
+.pch-tabs button.on { background: linear-gradient(135deg, #E8A020, #F5C842); color: #1a1000; border-color: transparent; }
+.pch-note { font-size: 9.5px; color: var(--text-dim); font-weight: 400; line-height: 1.3; }
+.pch-pn { font-size: 11.5px; color: var(--text); margin-top: 4px; }
+.pch-pn b { color: var(--gold-light); }
+.pch-neg, .pch-pos { font-size: 10.5px; line-height: 1.45; padding-left: 10px; text-indent: -10px; }
+.pch-neg { color: #FF9C9C; } .pch-pos { color: #7BE3A4; }
+.pch-neg::before { content: '▸ '; } .pch-pos::before { content: '▸ '; }
+.pch-kv { display: grid; grid-template-columns: 62px 1fr; gap: 2px 6px; font-size: 11.5px; align-items: baseline; }
+.pch-kv span:nth-child(odd) { color: var(--text-dim); font-size: 10.5px; }
+.pch-kv b { color: var(--gold-light); }
+.pch-gr { padding: 3px 0; border-bottom: 1px solid #1E1E34; font-size: 11.5px; }
+.pch-gr:last-child { border-bottom: none; }
+.pch-ev { display: grid; grid-template-columns: 92px 1fr; gap: 6px; padding: 3px 0; border-bottom: 1px solid #1E1E34; font-size: 11.5px; }
+.pch-ev:last-child { border-bottom: none; }
+.pch-ev .pch-fd { font-size: 10px; }
+.pch-foot2 { font-size: 9.5px; color: var(--text-dim); line-height: 1.45; padding: 2px 4px 6px; }
 </style>
 
 <!-- HEADER -->
@@ -996,6 +1089,7 @@ tbody tr:hover td { background: #13132A; }
     <div class="hdr-sub">தென்னிந்திய ஜாதக கட்டம் &nbsp;<span id="app-version-badge" style="color:var(--gold);font-weight:700;font-size:9px;letter-spacing:0.5px;"></span></div>
   </div>
   <div class="hdr-right">
+    <button class="pch-btn" onclick="openPanchang()">பஞ்சாங்கம்</button>
     <div class="now-badge" onclick="refreshNow()">இப்போது ↺</div>
     <button class="install-icon-btn" onclick="showInstallModal()" style="background:#1A1A2E;color:var(--text-dim);border:1px solid var(--border);">⬇ நிறுவு</button>
     <button class="install-icon-btn" id="update-btn" onclick="hardRefresh()" style="display:none;background:#FF8C0022;color:var(--retro);border:1px solid #FF8C0055;" title="புதிய பதிப்பு — தொட்டு புதுப்பிக்கவும்">🔄 Update</button>
@@ -1551,6 +1645,850 @@ function siderealLon(jd) {
   const result = {};
   for (const p in tropic) result[p] = mod360(tropic[p] - ayan);
   return result;
+}
+
+// ═══ PANCHANG ═══
+// ═══════════════════════════════════════════════════
+// PANCHANG ENGINE — today's nakshatra, tithi, hora, rahu kalam,
+// yamagandam, Tamil month/date, upcoming festivals.
+// Depends on: tropicalLon(), siderealLon(), julianDay(), mod360(), NATCHATRA
+// All civil dates/times are IST. Default place: Chennai.
+// ═══════════════════════════════════════════════════
+const PCH_LAT = 13.0827, PCH_LON = 80.2707;
+const PCH_RD  = Math.PI / 180;
+const P_SUN = 'சூரியன்', P_MOON = 'சந்திரன்';
+
+const TAMIL_MONTHS = ['சித்திரை','வைகாசி','ஆனி','ஆடி','ஆவணி','புரட்டாசி','ஐப்பசி','கார்த்திகை','மார்கழி','தை','மாசி','பங்குனி'];
+const TITHI_NAMES  = ['பிரதமை','துவிதியை','திருதியை','சதுர்த்தி','பஞ்சமி','சஷ்டி','சப்தமி','அஷ்டமி','நவமி','தசமி','ஏகாதசி','துவாதசி','திரயோதசி','சதுர்த்தசி'];
+const WEEKDAYS_TA  = ['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+const GREG_MONTHS_TA = ['ஜன','பிப்','மார்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச'];
+const HORA_ORDER = ['சூரியன்','சுக்கிரன்','புதன்','சந்திரன்','சனி','குரு','செவ்வாய்'];   // Chaldean order
+const DAY_LORD   = ['சூரியன்','சந்திரன்','செவ்வாய்','புதன்','குரு','சுக்கிரன்','சனி'];   // Sun..Sat
+const RAHU_PART  = [8,2,7,5,6,4,3];   // Sun..Sat : which 1/8th of daytime
+const YAMA_PART  = [5,4,3,2,1,7,6];
+const TAMIL_YEARS = ['பிரபவ','விபவ','சுக்ல','பிரமோதூத','பிரஜோத்பத்தி','ஆங்கீரச','ஸ்ரீமுக','பவ','யுவ','தாது','ஈஸ்வர','வெகுதான்ய','பிரமாதி','விக்கிரம','விஷு','சித்திரபானு','சுபானு','தாரண','பார்த்திப','விய','சர்வசித்து','சர்வதாரி','விரோதி','விக்ருதி','கர','நந்தன','விஜய','ஜய','மன்மத','துன்முகி','ஹேவிளம்பி','விளம்பி','விகாரி','சார்வரி','பிலவ','சுபகிருது','சோபகிருது','குரோதி','விசுவாவசு','பராபவ','பிலவங்க','கீலக','சௌமிய','சாதாரண','விரோதகிருது','பரிதாபி','பிரமாதீச','ஆனந்த','ராட்சச','நள','பிங்கள','காளயுக்தி','சித்தார்த்தி','ரௌத்திரி','துன்மதி','துந்துபி','ருத்ரோத்காரி','ரக்தாட்சி','குரோதன','அட்சய'];
+
+function tithiName(n) { return n === 15 ? 'பௌர்ணமி' : n === 30 ? 'அமாவாசை' : TITHI_NAMES[(n - 1) % 15]; }
+function pakshaName(n) { return n <= 15 ? 'வளர்பிறை' : 'தேய்பிறை'; }
+
+// ── time helpers (IST) ──
+function jdToDate(jd) { return new Date((jd - 2440587.5) * 86400000); }
+function istParts(jd) {
+  const d = new Date((jd - 2440587.5) * 86400000 + 19800000);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(),
+           hh: d.getUTCHours(), mm: d.getUTCMinutes(), wd: d.getUTCDay() };
+}
+function fmtTime(jd) {            // "5:48 PM"
+  const p = istParts(jd + 30 / 86400);
+  const h12 = p.hh % 12 === 0 ? 12 : p.hh % 12;
+  return h12 + ':' + String(p.mm).padStart(2, '0') + ' ' + (p.hh < 12 ? 'AM' : 'PM');
+}
+function fmtDay(jd) { const p = istParts(jd + 30 / 86400); return p.d + ' ' + GREG_MONTHS_TA[p.m - 1]; }
+function fmtDayTime(jd) { return fmtDay(jd) + ', ' + fmtTime(jd); }
+function addDays(date, n) {
+  const t = new Date(Date.UTC(date.y, date.m - 1, date.d) + n * 86400000);
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+function dateKey(date) { return Date.UTC(date.y, date.m - 1, date.d) / 86400000; }
+
+// ── Sun: rise / set ──
+function sunDecEoT(jd) {
+  const T = (jd - 2451545.0) / 36525.0;
+  const lam = tropicalLon(jd)[P_SUN] * PCH_RD;
+  const eps = (23.439291 - 0.0130042 * T) * PCH_RD;
+  const ra  = mod360(Math.atan2(Math.cos(eps) * Math.sin(lam), Math.cos(lam)) / PCH_RD);
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lam));
+  const L0  = mod360(280.46646 + 36000.76983 * T);
+  const eot = ((L0 - ra + 540) % 360) - 180;          // degrees
+  return { dec, eotMin: eot * 4 };
+}
+// Sunrise/sunset for an IST civil date (upper limb + refraction, h0 = −0.8333°)
+function sunRiseSet(date, lat = PCH_LAT, lon = PCH_LON) {
+  const jd0 = julianDay(new Date(Date.UTC(date.y, date.m - 1, date.d)));   // 00:00 UT
+  const phi = lat * PCH_RD, h0 = -0.8333 * PCH_RD;
+  let noon = jd0 + 0.5 - lon / 360, rise = noon - 0.25, set = noon + 0.25;
+  const H = dec => Math.acos((Math.sin(h0) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec))) / PCH_RD / 360;
+  for (let i = 0; i < 4; i++) {
+    noon = jd0 + 0.5 - lon / 360 - sunDecEoT(noon).eotMin / 1440;
+    rise = noon - H(sunDecEoT(rise).dec);
+    set  = noon + H(sunDecEoT(set).dec);
+  }
+  return { rise, set };
+}
+
+// Vedic day = sunrise to next sunrise
+function vedicDay(jd) {
+  const p = istParts(jd);
+  let date = { y: p.y, m: p.m, d: p.d };
+  let rs = sunRiseSet(date);
+  if (jd < rs.rise) { date = addDays(date, -1); rs = sunRiseSet(date); }
+  const nxt = sunRiseSet(addDays(date, 1));
+  const wd = new Date(Date.UTC(date.y, date.m - 1, date.d)).getUTCDay();
+  return { date, wd, rise: rs.rise, set: rs.set, nextRise: nxt.rise };
+}
+
+// ── angles & root-finding ──
+function angDiff(a, b) { return ((a - b + 540) % 360) - 180; }
+function pchElong(jd)  { const l = tropicalLon(jd); return mod360(l[P_MOON] - l[P_SUN]); }
+function pchMoon(jd)   { return siderealLon(jd)[P_MOON]; }
+function pchSun(jd)    { return siderealLon(jd)[P_SUN]; }
+function angSpeed(fn, jd) { return angDiff(fn(jd + 0.005), fn(jd - 0.005)) / 0.01; }
+function solveAngle(fn, target, t) {
+  for (let i = 0; i < 12; i++) {
+    const dt = angDiff(target, fn(t)) / angSpeed(fn, t);
+    t += dt;
+    if (Math.abs(dt) < 1e-7) break;
+  }
+  return t;
+}
+function nextBoundary(fn, q, jd) {
+  const v = fn(jd), target = ((Math.floor(v / q) + 1) * q) % 360;
+  return solveAngle(fn, target, jd + ((target - v + 360) % 360) / angSpeed(fn, jd));
+}
+function prevBoundary(fn, q, jd) {
+  const v = fn(jd), target = (Math.floor(v / q) * q) % 360;
+  return solveAngle(fn, target, jd - ((v - target + 360) % 360) / angSpeed(fn, jd));
+}
+
+// ── Nakshatra / Tithi at an instant ──
+const NAK_SPAN = 360 / 27;
+function nakshatraNow(jd) {
+  const lon = pchMoon(jd), idx = Math.floor(lon / NAK_SPAN);
+  const pada = Math.floor((lon % NAK_SPAN) / (NAK_SPAN / 4)) + 1;
+  const nextIdx = (idx + 1) % 27;
+  return { idx, pada, name: NATCHATRA[idx][0], lord: NATCHATRA[idx][1],
+           nextName: NATCHATRA[nextIdx][0], nextLord: NATCHATRA[nextIdx][1],
+           starts: prevBoundary(pchMoon, NAK_SPAN, jd), ends: nextBoundary(pchMoon, NAK_SPAN, jd), lon,
+           rasi: Math.floor(lon / 30), degInRasi: lon % 30 };
+}
+function tithiAt(jd) { return Math.floor(pchElong(jd) / 12) + 1; }
+function tithiNow(jd) {
+  const n = tithiAt(jd);
+  const ends = nextBoundary(pchElong, 12, jd);
+  return { n, name: tithiName(n), paksha: pakshaName(n), ends, starts: prevBoundary(pchElong, 12, jd),
+           nextName: tithiName(n === 30 ? 1 : n + 1) };
+}
+
+// ── Tamil month / date / year ──
+function tamilDateFor(jd) {
+  const v = vedicDay(jd);
+  const sunAtSet = pchSun(v.set);
+  const monthIdx = Math.floor(sunAtSet / 30);
+  const ts = prevBoundary(pchSun, 30, v.set);                 // sankranti
+  const sp = istParts(ts);
+  const sdate = { y: sp.y, m: sp.m, d: sp.d };
+  const first = ts < sunRiseSet(sdate).set ? sdate : addDays(sdate, 1);  // month starts that day if sankranti is before sunset
+  const day = Math.round(dateKey(v.date) - dateKey(first)) + 1;
+  // Tamil year changes at Chithirai 1
+  const yr = monthIdx >= 9 ? v.date.y - 1 : v.date.y;
+  return { monthIdx, month: TAMIL_MONTHS[monthIdx], day, sankranti: ts, firstDate: first,
+           year: TAMIL_YEARS[((yr - 1987) % 60 + 60) % 60] };
+}
+
+// ── Hora / Rahu kalam / Yamagandam ──
+function horaFor(jd, v) {
+  const isDay = jd < v.set;
+  let len, k, start;
+  if (isDay) { len = (v.set - v.rise) / 12; k = Math.floor((jd - v.rise) / len); start = v.rise + k * len; }
+  else       { len = (v.nextRise - v.set) / 12; const j = Math.floor((jd - v.set) / len); k = 12 + j; start = v.set + j * len; }
+  const base = HORA_ORDER.indexOf(DAY_LORD[v.wd]);
+  return { lord: HORA_ORDER[(base + k) % 7], next: HORA_ORDER[(base + k + 1) % 7],
+           start, end: start + len, isDay, number: k + 1 };
+}
+function dayPart(v, k) {
+  const len = (v.set - v.rise) / 8;
+  return { start: v.rise + (k - 1) * len, end: v.rise + k * len };
+}
+
+// ── All of the above for one instant ──
+function panchangFor(jd) {
+  const v = vedicDay(jd);
+  return {
+    jd, vedic: v, weekday: WEEKDAYS_TA[v.wd],
+    nak: nakshatraNow(jd),
+    tithi: tithiNow(jd),
+    hora: horaFor(jd, v),
+    rahu: dayPart(v, RAHU_PART[v.wd]),
+    yama: dayPart(v, YAMA_PART[v.wd]),
+    tamil: tamilDateFor(jd)
+  };
+}
+
+// ═══════════════════════════════════════════════════
+// FESTIVALS & VRATAS (rule based, computed — works for any year)
+// ═══════════════════════════════════════════════════
+// Lunar (amanta) month: 0=Chaitra … 7=Kartika, 8=Margashirsha, 9=Pausha, 10=Magha, 11=Phalguna. −1 = adhika
+function lunarMonthAt(jd) {
+  const a = prevBoundary(pchElong, 360, jd), b = nextBoundary(pchElong, 360, jd + 0.01);
+  const sa = Math.floor(pchSun(a) / 30), sb = Math.floor(pchSun(b) / 30);
+  return sa === sb ? -1 : (sa + 1) % 12;
+}
+
+const KEY_TIME = {                      // fraction-of-day helpers, relative to a day record
+  sr:  d => d.rise,
+  aru: d => d.rise - 0.0625,
+  fn:  d => d.rise + 0.30 * (d.set - d.rise),
+  mid: d => d.rise + 0.50 * (d.set - d.rise),
+  ap:  d => d.rise + 0.65 * (d.set - d.rise),
+  pd:  d => d.set + 0.0007,                // pradosha kala begins at sunset
+  ev:  d => d.set + 0.04,
+  mr:  d => d.set + 0.125,               // ≈ moonrise on Krishna chaturthi
+  nis: d => (d.set + d.nextRise) / 2
+};
+
+// Tithi rules.  t = tithi numbers (1–30).  when(ctx) uses ctx.tm (Tamil month 0–11), ctx.lm (lunar month)
+// kind: 'v' = monthly vratam, 'm' = major festival.  over: also replaces the generic vratam for that tithi
+const TITHI_RULES = [
+  { t:[11,26], key:'sr',  name:'ஏகாதசி',                kind:'v', id:'ek' },
+  { t:[13,28], key:'pd',  name:'பிரதோஷம்',               kind:'v', id:'pr' },
+  { t:[19],    key:'mr',  name:'சங்கடஹர சதுர்த்தி',       kind:'v', id:'sk' },
+  { t:[30],    key:'ap',  name:'அமாவாசை',               kind:'v', id:'am' },
+  { t:[15],    key:'ev',  name:'பௌர்ணமி',               kind:'v', id:'po' },
+
+  { t:[11], key:'sr',  name:'வைகுண்ட ஏகாதசி',      kind:'m', id:'ek', when:c => c.tm === 8 },
+  { t:[29], key:'nis', name:'மஹா சிவராத்திரி',        kind:'m', when:c => c.lm === 10 },
+  { t:[7],  key:'sr',  name:'ரத சப்தமி',              kind:'m', when:c => c.lm === 10 },
+  { t:[1],  key:'sr',  name:'உகாதி',                 kind:'m', when:c => c.lm === 0 },
+  { t:[9],  key:'mid', name:'ஸ்ரீ ராம நவமி',          kind:'m', when:c => c.lm === 0 },
+  { t:[3],  key:'fn',  name:'அட்சய திருதியை',        kind:'m', when:c => c.lm === 1 },
+  { t:[15], key:'mid', name:'சித்ரா பௌர்ணமி',        kind:'m', id:'po', when:c => c.tm === 0 },
+  { t:[15], key:'mid', name:'ஆவணி அவிட்டம்',         kind:'m', id:'po', when:c => c.lm === 4 },
+  { t:[15], key:'mid', name:'குரு பௌர்ணமி',          kind:'m', id:'po', when:c => c.lm === 3 },
+  { t:[30], key:'ap',  name:'ஆடி அமாவாசை',           kind:'m', id:'am', when:c => c.tm === 3 },
+  { t:[30], key:'ap',  name:'மகாளய அமாவாசை',        kind:'m', id:'am', when:c => c.lm === 5 },
+  { t:[30], key:'ap',  name:'தை அமாவாசை',            kind:'m', id:'am', when:c => c.tm === 9 },
+  { t:[30], key:'ap',  name:'அனுமன் ஜெயந்தி',        kind:'m', id:'am', when:c => c.lm === 8 },
+  { t:[4],  key:'mid', name:'விநாயகர் சதுர்த்தி',      kind:'m', when:c => c.lm === 5 },
+  { t:[23], key:'nis', name:'கோகுலாஷ்டமி',           kind:'m', when:c => c.lm === 4 },
+  { t:[1],  key:'sr',  name:'நவராத்திரி தொடக்கம்',    kind:'m', when:c => c.lm === 6 },
+  { t:[9],  key:'mid', name:'ஆயுத பூஜை / சரஸ்வதி பூஜை', kind:'m', when:c => c.lm === 6 },
+  { t:[10], key:'ap',  name:'விஜயதசமி',              kind:'m', when:c => c.lm === 6 },
+  { t:[29], key:'aru', name:'தீபாவளி',               kind:'m', when:c => c.lm === 6 },
+  { t:[6],  key:'mid', name:'கந்த சஷ்டி (சூரசம்ஹாரம்)', kind:'m', when:c => c.lm === 7 }
+];
+// Nakshatra rules.  nak = index 0–26.  full = pick the occurrence nearest the full moon
+const NAK_RULES = [
+  { nak:2,  name:'கார்த்திகை',          kind:'v', id:'kr' },
+  { nak:5,  tm:8,  name:'ஆருத்ரா தரிசனம்',   kind:'m', full:true },
+  { nak:7,  tm:9,  name:'தைப்பூசம்',          kind:'m', full:true },
+  { nak:9,  tm:10, name:'மாசி மகம்',          kind:'m', full:true },
+  { nak:11, tm:11, name:'பங்குனி உத்திரம்',    kind:'m', full:true },
+  { nak:15, tm:1,  name:'வைகாசி விசாகம்',     kind:'m', full:true },
+  { nak:2,  tm:7,  name:'கார்த்திகை தீபம்',    kind:'m', id:'kr', full:true },
+  { nak:10, tm:3,  name:'ஆடிப் பூரம்',         kind:'m' },
+  { nak:2,  tm:3,  name:'ஆடிக் கிருத்திகை',    kind:'m', id:'kr' }
+];
+
+function buildDayRecords(startDate, n) {
+  const days = [];
+  for (let i = 0; i < n; i++) {
+    const date = addDays(startDate, i), rs = sunRiseSet(date);
+    days.push({ date, rise: rs.rise, set: rs.set,
+                nextRise: sunRiseSet(addDays(date, 1)).rise,
+                wd: new Date(Date.UTC(date.y, date.m - 1, date.d)).getUTCDay() });
+  }
+  days.forEach(d => { const t = tamilDateFor(d.rise + 0.01); d.tm = t.monthIdx; d.td = t.day; });
+  return days;
+}
+function dayIndexAt(days, jd) {
+  for (let i = 0; i < days.length; i++) if (jd >= days[i].rise && jd < days[i].nextRise) return i;
+  return -1;
+}
+
+// Returns [{date,wd,jd,name,kind,id}] sorted, for days[0]..days[last]
+function festivalsBetween(days) {
+  const j0 = days[0].rise - 0.5, j1 = days[days.length - 1].rise + 0.5;
+  const found = [];     // {i, name, kind, id}
+  const add = (i, name, kind, id) => { if (i >= 0 && i < days.length) found.push({ i, name, kind, id }); };
+
+  // 1. tithi based
+  let t = prevBoundary(pchElong, 12, j0);
+  while (t < j1) {
+    const e = nextBoundary(pchElong, 12, t + 0.01), mid = (t + e) / 2;
+    const n = Math.floor(pchElong(mid) / 12) + 1;
+    const rules = TITHI_RULES.filter(r => r.t.includes(n));
+    if (rules.length) {
+      const lm = lunarMonthAt(mid);
+      for (const r of rules) {
+        let idx = days.findIndex(d => { const k = KEY_TIME[r.key](d); return k >= t && k < e; });
+        if (idx < 0) idx = dayIndexAt(days, mid);
+        if (idx < 0) continue;
+        const ctx = { tm: days[idx].tm, td: days[idx].td, lm };
+        if (r.when && !r.when(ctx)) continue;
+        add(idx, r.name, r.kind, r.id);
+      }
+      // Varalakshmi Vratham: the last Friday (in the week before) whose sunrise falls before Shravana Purnima ends
+      if (n === 15 && lm === 4) {
+        let fi = -1;
+        days.forEach((d, i) => { if (d.wd === 5 && d.rise < e && d.rise > e - 8) fi = i; });
+        if (fi >= 0) add(fi, 'வரலட்சுமி விரதம்', 'm');
+      }
+    }
+    t = e;
+  }
+
+  // 2. nakshatra based
+  let s = prevBoundary(pchMoon, NAK_SPAN, j0);
+  const nakOcc = [];
+  while (s < j1) {
+    const e = nextBoundary(pchMoon, NAK_SPAN, s + 0.01), mid = (s + e) / 2;
+    const nk = Math.floor(pchMoon(mid) / NAK_SPAN);
+    let idx = days.findIndex(d => d.rise >= s && d.rise < e);
+    if (idx < 0) idx = dayIndexAt(days, mid);
+    if (idx >= 0) nakOcc.push({ nk, idx, off: Math.abs(angDiff(pchElong(days[idx].rise), 180)) });
+    s = e;
+  }
+  for (const r of NAK_RULES) {
+    let occ = nakOcc.filter(o => o.nk === r.nak && (r.tm === undefined || days[o.idx].tm === r.tm));
+    if (!occ.length) continue;
+    if (r.full) occ = [occ.reduce((a, b) => (b.off < a.off ? b : a))];
+    else if (r.tm !== undefined) occ = [occ[0]];
+    occ.forEach(o => add(o.idx, r.name, r.kind, r.id));
+  }
+
+  // 3. Tamil-date based
+  days.forEach((d, i) => {
+    const nx = days[i + 1];
+    if (d.tm === 0 && d.td === 1) add(i, 'தமிழ்ப் புத்தாண்டு', 'm');
+    else if (d.td === 1) add(i, TAMIL_MONTHS[d.tm] + ' மாதப் பிறப்பு', 'p');
+    if (d.tm === 9 && d.td === 1) add(i, 'தைப் பொங்கல்', 'm');
+    if (d.tm === 9 && d.td === 2) add(i, 'மாட்டுப் பொங்கல்', 'm');
+    if (d.tm === 9 && d.td === 3) add(i, 'காணும் பொங்கல்', 'm');
+    if (nx && nx.tm === 9 && nx.td === 1) add(i, 'போகிப் பண்டிகை', 'm');
+    if (d.tm === 3 && d.td === 18) add(i, 'ஆடிப் பெருக்கு', 'm');
+  });
+
+  // 3b. Karadaiyan Nombu: the (sunrise-to-sunrise) day that contains the Kumbha→Meena sankranti
+  let sk = prevBoundary(pchSun, 30, j0);
+  while (sk < j1) {
+    const nxt = nextBoundary(pchSun, 30, sk + 0.01);
+    if (Math.floor(pchSun(nxt + 0.001) / 30) === 11) {
+      const di = days.findIndex(d => nxt >= d.rise && nxt < d.nextRise);
+      if (di >= 0) found.push({ i: di, name: 'கரடையான் நோன்பு', kind: 'm', note: 'மஞ்சள் சரடு: ' + fmtDayTime(nxt) });
+    }
+    sk = nxt;
+  }
+
+  // 4. merge: a special festival on the same day replaces the generic vratam with the same id
+  const byDay = new Map();
+  found.forEach(f => { if (!byDay.has(f.i)) byDay.set(f.i, []); byDay.get(f.i).push(f); });
+  const out = [];
+  byDay.forEach((list, i) => {
+    const majorIds = new Set(list.filter(f => f.kind === 'm' && f.id).map(f => f.id));
+    const seen = new Set();
+    list.forEach(f => {
+      if (f.kind === 'v' && f.id && majorIds.has(f.id)) return;
+      if (seen.has(f.name)) return; seen.add(f.name);
+      out.push({ date: days[i].date, wd: days[i].wd, jd: days[i].rise, name: f.name, kind: f.kind, note: f.note });
+    });
+  });
+  out.sort((a, b) => a.jd - b.jd);
+  return out;
+}
+
+// Festivals for the Tamil month of `jd` and the next Tamil month (only from today onward)
+function upcomingFestivals(jd) {
+  const v = vedicDay(jd), cur = tamilDateFor(jd);
+  const monthStart = cur.firstDate;
+  const days = buildDayRecords(monthStart, 66);
+  // end = day before the 1st of the month after next
+  let endIdx = days.length - 1;
+  for (let i = 1; i < days.length; i++) {
+    if (days[i].td === 1 && days[i].tm === (cur.monthIdx + 2) % 12) { endIdx = i - 1; break; }
+  }
+  const all = festivalsBetween(days.slice(0, endIdx + 2));
+  const todayKey = dateKey(v.date);
+  return { monthIdx: cur.monthIdx, nextMonthIdx: (cur.monthIdx + 1) % 12,
+           list: all.filter(f => dateKey(f.date) >= todayKey && dateKey(f.date) <= dateKey(days[endIdx].date)),
+           days };
+}
+
+// ═══════════════════════════════════════════════════
+// PERSONAL TAB — fixed natal chart, dasha, gochara (transits), today's balams
+// Birth: 14-07-1984, 5:30 AM IST, Chennai (fixed).
+// Depends on: siderealLon, getLagnaRasi, istToJD, isRetrograde, vimsottariDasha,
+//             getBukthiAntharams, RASI, NATCHATRA, nakshatraNow (panchang engine)
+// ═══════════════════════════════════════════════════
+const JK_BIRTH = { y: 1984, m: 7, d: 14, hh: 5, mm: 30 };
+const JK_PL = ['சூரியன்','சந்திரன்','செவ்வாய்','புதன்','குரு','சுக்கிரன்','சனி','ராகு','கேது'];
+const JK_SIGN_LORD = ['செவ்வாய்','சுக்கிரன்','புதன்','சந்திரன்','சூரியன்','புதன்','சுக்கிரன்','செவ்வாய்','குரு','சனி','சனி','குரு'];
+const JK_OWN   = { 'சூரியன்':[4], 'சந்திரன்':[3], 'செவ்வாய்':[0,7], 'புதன்':[2,5], 'குரு':[8,11], 'சுக்கிரன்':[1,6], 'சனி':[9,10] };
+const JK_EXALT = { 'சூரியன்':0, 'சந்திரன்':1, 'செவ்வாய்':9, 'புதன்':5, 'குரு':3, 'சுக்கிரன்':11, 'சனி':6 };
+const JK_DEBIL = { 'சூரியன்':6, 'சந்திரன்':7, 'செவ்வாய்':3, 'புதன்':11, 'குரு':9, 'சுக்கிரன்':5, 'சனி':0 };
+const JK_COMBUST = { 'சந்திரன்':12, 'செவ்வாய்':17, 'புதன்':14, 'குரு':11, 'சுக்கிரன்':10, 'சனி':15 };
+const JK_BHAVA = ['', 'உடல்/ஆளுமை', 'குடும்பம்/பணம்/பேச்சு', 'முயற்சி/தைரியம்/சகோதரர்', 'வீடு/தாய்/சுகம்',
+  'குழந்தை/புத்தி/முதலீடு', 'கடன்/நோய்/எதிரி', 'வாழ்க்கைத் துணை/கூட்டாளி', 'ஆயுள்/திடீர் மாற்றம்',
+  'பாக்கியம்/தந்தை', 'தொழில்/பதவி', 'லாபம்/நட்பு', 'விரயம்/வெளிநாடு/தூக்கம்'];
+const JK_TARA = ['ஜன்ம','சம்பத்','விபத்','க்ஷேம','பிரத்யக்','சாதக','வதை','மைத்ர','அதி மைத்ர'];
+const JK_TARA_GOOD = [0, 1, 0, 1, 0, 1, 0, 1, 1];   // index = tara-1 ; 1 = favourable
+const JK_CHANDRA_GOOD = [1,0,1,0,0,1,1,0,0,1,1,0];   // houses 1..12 from natal Moon
+
+// Gochara (transit) results by house from natal Moon.  s: 1 சாதகம், 0 கலப்பு, -1 சவால்
+const JK_GOCHARA = {
+  'சனி': [null,
+    [-1,'ஜென்ம சனி: மனச்சோர்வு, உடல்நலம், பொறுப்புச் சுமை'],
+    [-1,'குடும்பம், பணம், பேச்சில் கவனம் தேவை'],
+    [1,'முயற்சிகளில் வெற்றி, தைரியம், முன்னேற்றம்'],
+    [-1,'அர்த்தாஷ்டம சனி: வீடு, வாகனம், தாய், மன நிம்மதி'],
+    [0,'குழந்தைகள், முதலீடு, மன அழுத்தம் — கலப்புப் பலன்'],
+    [1,'எதிரி, கடன், நோய் வெல்லும் காலம்'],
+    [0,'துணை/கூட்டாளி விஷயங்களில் பொறுமை; பயணம்'],
+    [-1,'அஷ்டம சனி: தடை, உடல்நலம், எதிர்பாராத செலவு'],
+    [0,'தந்தை, அதிர்ஷ்டம், பயணத்தில் தாமதம்'],
+    [0,'தொழிலில் சுமை, பொறுப்பு உயர்வு, கடின உழைப்பு'],
+    [1,'லாபம், வருமான உயர்வு, ஆசை நிறைவேறுதல்'],
+    [-1,'விரய சனி: செலவு, தூக்கமின்மை, வெளியூர்']],
+  'குரு': [null,
+    [-1,'செலவு, அலைச்சல், மன அலைபாய்தல்'],
+    [1,'பணவரவு, குடும்ப மகிழ்ச்சி, நல்ல பேச்சு'],
+    [-1,'முயற்சிகளில் தடை, இடமாற்றம்'],
+    [-1,'மன அமைதி குறைவு, வீட்டில் கவலை'],
+    [1,'குழந்தை, புத்தி, பூர்வ புண்ணிய பலன்'],
+    [-1,'எதிரி, கடன், நோய் அதிகரிக்கலாம்'],
+    [1,'திருமணம், கூட்டாளி, நல்ல சந்திப்புகள்'],
+    [-1,'அஷ்டம குரு: தடை, பண இழப்பு, உடல்நலம்'],
+    [1,'பாக்கியம், தந்தை, நற்பயணம்'],
+    [-1,'தொழிலில் மாற்றம்/அழுத்தம், பொறுப்பு'],
+    [1,'லாபம், ஆசை நிறைவேறுதல், நட்பு'],
+    [-1,'செலவு, விரயம்; ஆன்மிக நாட்டம்']],
+  'ராகு': [null,
+    [-1,'மனக்குழப்பம், உடல்நலம்'],
+    [-1,'குடும்பம், பணம், பேச்சில் சிக்கல்'],
+    [1,'தைரியம், முயற்சியில் வெற்றி'],
+    [-1,'சுகம், வீடு, தாய் விஷயங்களில் கவலை'],
+    [-1,'குழந்தை, முதலீடு, ஊக வணிகத்தில் கவனம்'],
+    [1,'எதிரி, கடன், நோய் வெல்லுதல்'],
+    [-1,'துணை/கூட்டாளியுடன் கருத்து வேறுபாடு'],
+    [-1,'திடீர் பிரச்சினை, ஆரோக்கியம், ரகசியம்'],
+    [0,'தந்தை, அதிர்ஷ்டம் — கலப்புப் பலன்'],
+    [0,'தொழிலில் மாற்றம், புதிய முயற்சி'],
+    [1,'லாபம், ஆசை நிறைவேறுதல்'],
+    [-1,'செலவு, வெளிநாடு, தூக்கமின்மை']]
+};
+JK_GOCHARA['கேது'] = JK_GOCHARA['ராகு'];
+
+const jkNorm = x => ((x % 12) + 12) % 12;
+const jkHouse = (rasi, base) => jkNorm(rasi - base) + 1;
+const jkDate = ms => { const d = new Date(ms + 19800000); return d.getUTCDate() + ' ' + GREG_MONTHS_TA[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const jkDeg = lon => { const d = lon % 30, m = Math.floor((d - Math.floor(d)) * 60); return Math.floor(d) + '°' + String(m).padStart(2, '0') + '′'; };
+
+// ── Natal chart (computed once) ──
+let _jkNatal = null;
+function jkNatal() {
+  if (_jkNatal) return _jkNatal;
+  const b = istToJD(JK_BIRTH.y, JK_BIRTH.m, JK_BIRTH.d, JK_BIRTH.hh, JK_BIRTH.mm);
+  const L = siderealLon(b.jd), lag = getLagnaRasi(b.jd);
+  const N = { jd: b.jd, lons: L, lagna: lag.rasi, lagnaDeg: lag.deg, pl: {}, houseLord: [] };
+  for (let h = 1; h <= 12; h++) N.houseLord[h] = JK_SIGN_LORD[(lag.rasi + h - 1) % 12];
+  const sun = L['சூரியன்'];
+  JK_PL.forEach(n => {
+    const lon = L[n], rasi = Math.floor(lon / 30), house = jkHouse(rasi, lag.rasi);
+    const p = { name: n, lon, rasi, house, owns: [], dignity: '', retro: false, combust: false,
+                nak: NATCHATRA[Math.floor(lon / (360 / 27))][0] };
+    if (JK_EXALT[n] === rasi) p.dignity = 'exalt';
+    else if (JK_DEBIL[n] === rasi) p.dignity = 'debil';
+    else if (JK_OWN[n] && JK_OWN[n].includes(rasi)) p.dignity = 'own';
+    if (!['சூரியன்','சந்திரன்','ராகு','கேது'].includes(n)) p.retro = isRetrograde(n, b.jd);
+    if (JK_COMBUST[n]) {
+      let sep = Math.abs(lon - sun); if (sep > 180) sep = 360 - sep;
+      p.combust = sep < JK_COMBUST[n] - (p.retro && (n === 'புதன்' || n === 'சுக்கிரன்') ? 2 : 0);
+    }
+    N.pl[n] = p;
+  });
+  for (let h = 1; h <= 12; h++) { const l = N.houseLord[h]; N.pl[l].owns.push(h); }
+  N.moon = N.pl['சந்திரன்'];
+  return (_jkNatal = N);
+}
+
+// ── Plain-language conditions of one planet: { neg:[...], pos:[...] } ──
+function jkPlanetNotes(n) {
+  const N = jkNatal(), p = N.pl[n], neg = [], pos = [];
+  const hs = p.house, own = p.owns.join(', ');
+  const rahuKetu = n === 'ராகு' || n === 'கேது';
+  const where = `${hs}ஆம் வீடு (${JK_BHAVA[hs].split('/')[0]})`;
+  if (p.dignity === 'exalt') pos.push(`உச்சம் (${RASI[p.rasi]}) — ${where}`);
+  if (p.dignity === 'own')   pos.push(`ஆட்சி (${RASI[p.rasi]}) — ${where}`);
+  if (p.dignity === 'debil') neg.push(`நீசம் (${RASI[p.rasi]}) — ${where}`);
+  if (!rahuKetu) {
+    const dusthana = [6, 8, 12].includes(hs);
+    if (dusthana && !['exalt','own'].includes(p.dignity)) neg.push(`${hs}ஆம் வீட்டில் (துஸ்தானம்: ${JK_BHAVA[hs].split('/')[0]})`);
+    if ([1,4,5,7,9,10].includes(hs) && p.dignity !== 'debil') pos.push(`${hs}ஆம் வீடு — கேந்திர/திரிகோண பலம்`);
+    if ([3,11].includes(hs) && !['சந்திரன்'].includes(n)) pos.push(`${hs}ஆம் வீடு — உபசய ஸ்தானம்`);
+    const dl = p.owns.filter(h => [6, 8, 12].includes(h));
+    if (dl.length) neg.push(`${dl.join(', ')}ஆம் வீட்டின் அதிபதி (${dl.map(h => JK_BHAVA[h].split('/')[0]).join(', ')})`);
+    if (p.owns.includes(1)) pos.push('லக்னாதிபதி');
+    const tl = p.owns.filter(h => [5, 9].includes(h));
+    if (tl.length) pos.push(`${tl.join(', ')}ஆம் வீட்டின் அதிபதி (திரிகோணம்)`);
+    // kendradhipati dosha — natural benefic owning only kendras (4,7,10) and no trikona/lagna
+    if (['குரு','சுக்கிரன்','புதன்'].includes(n) && p.owns.length && p.owns.every(h => [4, 7, 10].includes(h)))
+      neg.push(`கேந்திராதிபத்திய தோஷம் (${own}ஆம் அதிபதி)`);
+    if (p.retro) neg.push('வக்ரம் — பலன் தாமதம்/உள்முகம்');
+    if (p.combust) neg.push('அஸ்தங்கம் (சூரியனுக்கு மிக அருகில்) — பலம் குறைவு');
+  } else {
+    if ([3, 6, 11].includes(hs)) pos.push(`${hs}ஆம் வீடு — நன்மை தரும் இடம் (${JK_BHAVA[hs].split('/')[0]})`);
+    else if ([9, 10].includes(hs)) pos.push(`${hs}ஆம் வீடு — கர்ம/பாக்கிய பலன் (கலப்பு)`);
+    else neg.push(`${hs}ஆம் வீடு — ${JK_BHAVA[hs].split('/')[0]} விஷயங்களில் தாக்கம்`);
+  }
+  if (n === 'சந்திரன்' && [6, 8, 12].includes(hs)) { /* already added above */ }
+  return { neg, pos, p };
+}
+
+// ── Yogas (simple, classical) ──
+function jkYogas() {
+  const N = jkNatal(), y = [];
+  const kendra = h => [1, 4, 7, 10].includes(h);
+  const mm = { 'செவ்வாய்':['ருசக', 'செவ்வாய்'], 'புதன்':['பத்ர', 'புதன்'], 'குரு':['ஹம்ச', 'குரு'], 'சுக்கிரன்':['மாளவ்ய', 'சுக்கிரன்'], 'சனி':['சச', 'சனி'] };
+  for (const n in mm) { const p = N.pl[n]; if (kendra(p.house) && (p.dignity === 'own' || p.dignity === 'exalt')) y.push(`${mm[n][0]} யோகம் (பஞ்ச மகாபுருஷ) — ${n} கேந்திரத்தில் ${p.dignity === 'own' ? 'ஆட்சி' : 'உச்சம்'}`); }
+  const mr = N.moon.rasi, gu = N.pl['குரு'];
+  if (kendra(jkHouse(gu.rasi, mr)) && gu.dignity !== 'debil') y.push('கஜகேசரி யோகம்');
+  if (N.pl['சூரியன்'].rasi === N.pl['புதன்'].rasi) y.push('புதாதித்ய யோகம்');
+  const mars = N.pl['செவ்வாய்'], sat = N.pl['சனி'];
+  if (mars.rasi === sat.rasi) y.push(`செவ்வாய்-சனி சேர்க்கை (${mars.house}ஆம் வீடு) — உழைப்பு/பொறுமை; அவசரத்தில் பிரச்சினை`);
+  return y;
+}
+
+// ── Whole-chart summary lists: challenges first, then favourable ──
+function jkNatalSummary() {
+  const neg = [], pos = [];
+  JK_PL.forEach(n => {
+    const r = jkPlanetNotes(n);
+    r.neg.forEach(t => neg.push(`<b>${n}:</b> ${t}`));
+    r.pos.forEach(t => pos.push(`<b>${n}:</b> ${t}`));
+  });
+  jkYogas().forEach(t => (/சேர்க்கை/.test(t) ? neg : pos).push(t));
+  return { neg, pos };
+}
+
+// ── Current dasha / bukthi / antharam ──
+function jkDasha(nowMs) {
+  const N = jkNatal();
+  const { dashas, MS_PER_YR } = vimsottariDasha(N.moon.lon, N.jd);
+  const end = (s, y) => s + y * MS_PER_YR, cur = (s, y) => s <= nowMs && end(s, y) > nowMs;
+  const di = Math.max(0, dashas.findIndex(d => cur(d.startMs, d.yrs)));
+  const D = dashas[di];
+  const bs = getBukthiAntharams(D.lord, D.startMs, D.yrs, MS_PER_YR);
+  const bi = Math.max(0, bs.findIndex(b => cur(b.startMs, b.yrs)));
+  const B = bs[bi];
+  const ai = Math.max(0, B.antharams.findIndex(a => cur(a.startMs, a.yrs)));
+  const A = B.antharams[ai];
+  const nextB = bs[bi + 1] || null;
+  return { D: { ...D, endMs: end(D.startMs, D.yrs) }, B: { ...B, endMs: end(B.startMs, B.yrs) },
+           A: { ...A, endMs: end(A.startMs, A.yrs) }, nextB: nextB && { ...nextB, endMs: end(nextB.startMs, nextB.yrs) },
+           nextD: dashas[di + 1] && { ...dashas[di + 1], endMs: end(dashas[di + 1].startMs, dashas[di + 1].yrs) },
+           bukthis: bs.map(b => ({ ...b, endMs: end(b.startMs, b.yrs) })), bi };
+}
+
+// ── Gochara (transit) for the slow planets ──
+function jkGochara(jd) {
+  const N = jkNatal(), L = siderealLon(jd), out = [];
+  ['சனி', 'குரு', 'ராகு', 'கேது'].forEach(n => {
+    const lon = L[n], rasi = Math.floor(lon / 30);
+    const hm = jkHouse(rasi, N.moon.rasi), hl = jkHouse(rasi, N.lagna);
+    const g = JK_GOCHARA[n][hm];
+    out.push({ n, lon, rasi, hm, hl, s: g[0], txt: g[1] });
+  });
+  return out;
+}
+function jkSadeSati(satRasi) {
+  const h = jkHouse(satRasi, jkNatal().moon.rasi);
+  if (h === 12) return 'ஏழரைச் சனி — முதல் கட்டம் (12ல்)';
+  if (h === 1)  return 'ஏழரைச் சனி — நடு கட்டம் (ஜென்ம சனி)';
+  if (h === 2)  return 'ஏழரைச் சனி — கடைசி கட்டம் (2ல்)';
+  if (h === 4)  return 'அர்த்தாஷ்டம சனி';
+  if (h === 8)  return 'அஷ்டம சனி';
+  return null;
+}
+
+// Sign changes of slow planets in the coming `months`, refined to the day
+function jkIngresses(jd, months) {
+  const N = jkNatal(), ev = [], steps = Math.round(months * 30.4 / 2);
+  let prev = siderealLon(jd);
+  for (let i = 1; i <= steps; i++) {
+    const t = jd + i * 2, cur = siderealLon(t);
+    ['சனி', 'குரு', 'ராகு', 'கேது'].forEach(n => {
+      const a = Math.floor(prev[n] / 30), b = Math.floor(cur[n] / 30);
+      if (a !== b) {
+        let lo = t - 2, hi = t;
+        for (let k = 0; k < 12; k++) { const mid = (lo + hi) / 2; (Math.floor(siderealLon(mid)[n] / 30) === a ? lo = mid : hi = mid); }
+        const hm = jkHouse(b, N.moon.rasi);
+        ev.push({ jd: hi, n, rasi: b, hm, hl: jkHouse(b, N.lagna), s: JK_GOCHARA[n][hm][0], txt: JK_GOCHARA[n][hm][1] });
+      }
+    });
+    prev = cur;
+  }
+  return ev.sort((x, y) => x.jd - y.jd);
+}
+
+// ── Today's Chandra balam & Tara balam ──
+function jkToday(jd) {
+  const N = jkNatal(), nk = nakshatraNow(jd);
+  const ch = jkHouse(nk.rasi, N.moon.rasi);
+  const birthNak = Math.floor(N.moon.lon / (360 / 27));
+  const cnt = ((nk.idx - birthNak + 27) % 27) + 1, tara = ((cnt - 1) % 9);
+  return { chHouse: ch, chGood: !!JK_CHANDRA_GOOD[ch - 1], taraName: JK_TARA[tara], taraNo: tara + 1,
+           taraGood: JK_TARA_GOOD[tara], cnt, nakName: nk.name, moonRasi: nk.rasi };
+}
+
+const jkJdMs = jd => (jd - 2440587.5) * 86400000;
+
+// Transit position of one slow planet (house from natal Moon / lagna) — null for fast planets
+function jkTransitOf(n, jd) {
+  if (!JK_GOCHARA[n]) return null;
+  const N = jkNatal(), lon = siderealLon(jd)[n], rasi = Math.floor(lon / 30);
+  const hm = jkHouse(rasi, N.moon.rasi), g = JK_GOCHARA[n][hm];
+  return { n, rasi, hm, hl: jkHouse(rasi, N.lagna), s: g[0], txt: g[1] };
+}
+
+// Next time mean Rahu passes through the natal Moon's nakshatra: { enter, exit, exact }
+function jkRahuMoonStar(jd) {
+  const N = jkNatal(), span = 360 / 27, nk = Math.floor(N.moon.lon / span), lo = nk * span, hi = lo + span;
+  const inStar = t => { const r = siderealLon(t)['ராகு']; return r >= lo && r < hi; };
+  let t = jd, enter = null, exact = null, prev = siderealLon(t)['ராகு'];
+  for (let i = 0; i < 1500; i++, t += 2) {
+    const r = siderealLon(t)['ராகு'];
+    if (enter === null && inStar(t)) { enter = t; }
+    if (enter !== null && exact === null && prev > N.moon.lon && r <= N.moon.lon) exact = t;
+    if (enter !== null && !inStar(t)) return { enter, exit: t, exact };
+    prev = r;
+  }
+  return enter !== null ? { enter, exit: null, exact } : null;
+}
+
+
+// ═══════════════════════════════════════════════════
+// PANCHANG POPUP — rendering
+// ═══════════════════════════════════════════════════
+const WD_SHORT = ['ஞா','தி','செ','பு','வி','வெ','ச'];
+let _pchTimer = null, _pchFestCache = { key: null, data: null };
+
+let _pchTab = 1;
+function pchRefresh() { if (_pchTab === 1) renderPanchang(); else renderJataka(); }
+function pchTab(n) {
+  _pchTab = n;
+  document.getElementById('pch-body').style.display  = n === 1 ? 'flex' : 'none';
+  document.getElementById('pch-body2').style.display = n === 2 ? 'flex' : 'none';
+  document.getElementById('pch-tab1').className = n === 1 ? 'on' : '';
+  document.getElementById('pch-tab2').className = n === 2 ? 'on' : '';
+  document.getElementById('pch-title').textContent = n === 1 ? '🕉 இன்றைய பஞ்சாங்கம்' : '🪐 என் ஜாதகப் பலன்';
+  pchRefresh();
+}
+function openPanchang() {
+  document.getElementById('pch-modal').style.display = 'flex';
+  pchRefresh();
+  clearInterval(_pchTimer);
+  _pchTimer = setInterval(pchRefresh, 60000);   // keep hora / rahu-kalam status live
+}
+function closePanchang() {
+  document.getElementById('pch-modal').style.display = 'none';
+  clearInterval(_pchTimer); _pchTimer = null;
+}
+
+function pchRange(a, b) { return fmtTime(a) + ' – ' + fmtTime(b); }
+function pchStatus(now, w) {
+  if (now >= w.start && now < w.end) return '<span class="pch-chip chip-now">நடப்பில்</span>';
+  if (now < w.start) return '<span class="pch-chip chip-soon">வரவுள்ளது</span>';
+  return '<span class="pch-chip chip-past">முடிந்தது</span>';
+}
+
+function renderPanchang(nowJD) {
+  const body = document.getElementById('pch-body');
+  try {
+    const jd = nowJD !== undefined ? nowJD : julianDay(new Date());
+    const P = panchangFor(jd), v = P.vedic, ip = istParts(jd);
+    const key = dateKey(v.date);
+    if (_pchFestCache.key !== key) _pchFestCache = { key, data: upcomingFestivals(jd) };
+    const F = _pchFestCache.data;
+
+    document.getElementById('pch-date').innerHTML =
+      `<b>${P.weekday}</b> · ${ip.d} ${GREG_MONTHS_TA[ip.m - 1]} ${ip.y} · ${fmtTime(jd)} · சென்னை`;
+
+    // ── Nakshatra (hero) ──
+    const N = P.nak, pct = Math.round(((N.lon % NAK_SPAN) / NAK_SPAN) * 100);
+    const deg = Math.floor(N.degInRasi), min = Math.floor((N.degInRasi - deg) * 60);
+    let html = `
+      <div class="pch-card pch-hero">
+        <div class="pch-lbl">சந்திரன் இருக்கும் நட்சத்திரம்</div>
+        <div class="pch-big">${N.name}<span class="pch-pada">பாதம் ${N.pada}</span></div>
+        <div class="pch-sub">அதிபதி: <b style="color:var(--gold-light)">${N.lord}</b>
+          <span class="pch-dim">&nbsp;·&nbsp;</span>${RASI[N.rasi]} ராசி ${deg}°${String(min).padStart(2, '0')}′</div>
+        <div class="pch-bar"><i style="width:${pct}%"></i></div>
+        <div class="pch-next">தொடக்கம்: <b>${fmtDayTime(N.starts)}</b> &nbsp;→&nbsp; முடிவு: <b>${fmtDayTime(N.ends)}</b><br>
+          அடுத்த நட்சத்திரம்: <b>${N.nextName}</b> (அதிபதி ${N.nextLord})</div>
+      </div>`;
+
+    // ── Tithi + Tamil month ──
+    const T = P.tithi, M = P.tamil;
+    html += `
+      <div class="pch-row2">
+        <div class="pch-card">
+          <div class="pch-lbl">திதி</div>
+          <div class="pch-mid">${T.name}</div>
+          <div class="pch-sub">${T.paksha}</div>
+          <div class="pch-sub pch-dim" style="font-size:10.5px">தொடக்கம்: <span style="color:var(--text)">${fmtDayTime(T.starts)}</span></div>
+          <div class="pch-sub pch-dim" style="font-size:10.5px">முடிவு: <span style="color:var(--text)">${fmtDayTime(T.ends)}</span></div>
+        </div>
+        <div class="pch-card">
+          <div class="pch-lbl">தமிழ் மாதம்</div>
+          <div class="pch-mid">${M.month} ${M.day}</div>
+          <div class="pch-sub">${M.year} வருடம்</div>
+          <div class="pch-sub pch-dim">🌅 ${fmtTime(v.rise)} &nbsp; 🌇 ${fmtTime(v.set)}</div>
+        </div>
+      </div>`;
+
+    // ── Hora ──
+    const H = P.hora;
+    html += `
+      <div class="pch-card">
+        <div class="pch-lbl">தற்போதைய ஹோரை (${H.isDay ? 'பகல்' : 'இரவு'})</div>
+        <div class="pch-mid">${H.lord} ஹோரை <span class="pch-sub pch-dim" style="font-weight:400">&nbsp;${pchRange(H.start, H.end)}</span></div>
+        <div class="pch-sub pch-dim">அடுத்து: <span style="color:var(--text)">${H.next} ஹோரை</span> – ${fmtTime(H.end)} முதல்</div>
+      </div>`;
+
+    // ── Rahu kalam / Yamagandam ──
+    const nextV = vedicDay(v.nextRise + 0.01);
+    const nR = dayPart(nextV, RAHU_PART[nextV.wd]), nY = dayPart(nextV, YAMA_PART[nextV.wd]);
+    const tm = w => (jd >= w.end
+      ? `<div class="pch-sub pch-dim" style="font-size:10px">நாளை: ${fmtTime(w.next.start).replace(' ','')}–${fmtTime(w.next.end).replace(' ','')}</div>` : '');
+    const rW = { ...P.rahu, next: nR }, yW = { ...P.yama, next: nY };
+    html += `
+      <div class="pch-row2">
+        <div class="pch-card">
+          <div class="pch-lbl">ராகு காலம் ${pchStatus(jd, rW)}</div>
+          <div class="pch-mid" style="font-size:13px">${pchRange(rW.start, rW.end)}</div>${tm(rW)}
+        </div>
+        <div class="pch-card">
+          <div class="pch-lbl">யமகண்டம் ${pchStatus(jd, yW)}</div>
+          <div class="pch-mid" style="font-size:13px">${pchRange(yW.start, yW.end)}</div>${tm(yW)}
+        </div>
+      </div>`;
+
+    // ── Festivals: this Tamil month + next ──
+    const todayKey = dateKey(v.date);
+    const dayTm = {};
+    F.days.forEach(d => { dayTm[dateKey(d.date)] = d.tm; });
+    const majors = F.list.filter(f => f.kind === 'm');
+    const vratas = F.list.filter(f => f.kind === 'v');
+    html += `<div class="pch-sec">வரவிருக்கும் பண்டிகைகள்</div><div class="pch-card" style="padding-top:3px">`;
+    let lastTm = -1;
+    majors.forEach(f => {
+      const k = dateKey(f.date), tmIdx = dayTm[k];
+      if (tmIdx !== lastTm) { html += `<div class="pch-mh">${TAMIL_MONTHS[tmIdx]}${tmIdx === F.monthIdx ? ' மாதம்' : ' மாதம் (அடுத்த மாதம்)'}</div>`; lastTm = tmIdx; }
+      const diff = Math.round(k - todayKey);
+      html += `<div class="pch-fest${diff === 0 ? ' today' : ''}">
+        <span class="pch-fd">${f.date.d} ${GREG_MONTHS_TA[f.date.m - 1]} · ${WD_SHORT[f.wd]}</span>
+        <span class="pch-fn">${f.name}${f.note ? `<div class="pch-note">${f.note}</div>` : ''}</span>
+        <span class="pch-fc">${diff === 0 ? 'இன்று' : diff + ' நாள்'}</span></div>`;
+    });
+    if (!majors.length) html += `<div class="pch-sub pch-dim" style="padding:6px 0">இந்த இரண்டு மாதங்களில் முக்கிய பண்டிகை இல்லை</div>`;
+    html += `</div>`;
+
+    // monthly vratas, grouped by name
+    const groups = {};
+    vratas.forEach(f => { (groups[f.name] = groups[f.name] || []).push(f.date.d + ' ' + GREG_MONTHS_TA[f.date.m - 1]); });
+    const order = ['ஏகாதசி','பிரதோஷம்','சங்கடஹர சதுர்த்தி','கார்த்திகை','பௌர்ணமி','அமாவாசை'];
+    const rows = order.filter(n => groups[n]).map(n => `<b>${n}:</b> ${groups[n].join(' · ')}`);
+    if (rows.length) html += `<div class="pch-card"><div class="pch-lbl">விரத நாட்கள்</div><div class="pch-vr">${rows.join('<br>')}</div></div>`;
+
+    body.innerHTML = html;
+  } catch (e) {
+    body.innerHTML = `<div class="pch-card"><div class="pch-sub">பஞ்சாங்கம் கணக்கிட இயலவில்லை: ${e.message}</div></div>`;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════
+// PERSONAL TAB — rendering
+// ═══════════════════════════════════════════════════
+function jkChip(s) {
+  return s > 0 ? '<span class="pch-chip chip-soon">சாதகம்</span>'
+       : s < 0 ? '<span class="pch-chip chip-now">சவால்</span>'
+       :         '<span class="pch-chip chip-past">கலப்பு</span>';
+}
+function jkNotesHtml(n, role) {
+  const r = jkPlanetNotes(n);
+  let h = `<div class="pch-pn"><b>${n}</b> <span class="pch-dim">(${role})</span> · ${RASI[r.p.rasi]} ${jkDeg(r.p.lon)} · ${r.p.house}ஆம் வீடு</div>`;
+  if (r.neg.length) h += `<div class="pch-neg">${r.neg.join(' · ')}</div>`;
+  if (r.pos.length) h += `<div class="pch-pos">${r.pos.join(' · ')}</div>`;
+  return h;
+}
+
+function renderJataka(nowJD) {
+  const body = document.getElementById('pch-body2');
+  try {
+    const jd = nowJD !== undefined ? nowJD : julianDay(new Date()), nowMs = jkJdMs(jd);
+    const ip = istParts(jd);
+    document.getElementById('pch-date').innerHTML =
+      `<b>${WEEKDAYS_TA[ip.wd]}</b> · ${ip.d} ${GREG_MONTHS_TA[ip.m - 1]} ${ip.y} · ${fmtTime(jd)}`;
+    const N = jkNatal(), D = jkDasha(nowMs), T = jkToday(jd), G = jkGochara(jd), S = jkNatalSummary();
+    const mn = getNatchatra(N.moon.lon);
+    let html = '';
+
+    // birth summary
+    html += `<div class="pch-card pch-hero">
+      <div class="pch-lbl">ஜாதகம் · 14 ஜூலை 1984 · 5:30 AM · சென்னை</div>
+      <div class="pch-sub">லக்னம்: <b style="color:var(--gold-light)">${RASI[N.lagna]}</b> ${jkDeg(N.lagna * 30 + N.lagnaDeg)}
+        <span class="pch-dim">&nbsp;·&nbsp;</span>ராசி: <b style="color:var(--gold-light)">${RASI[N.moon.rasi]}</b></div>
+      <div class="pch-sub">நட்சத்திரம்: <b style="color:var(--gold-light)">${mn.name}</b> பாதம் ${mn.pada} <span class="pch-dim">(அதிபதி ${mn.lord})</span></div></div>`;
+
+    // today's balams
+    const taraChip = T.taraNo === 1 ? jkChip(0) : jkChip(T.taraGood ? 1 : -1);
+    html += `<div class="pch-row2">
+      <div class="pch-card"><div class="pch-lbl">சந்திர பலம் (இன்று)</div>
+        <div class="pch-sub">சந்திரன் <b>${RASI[T.moonRasi]}</b> — ராசியிலிருந்து <b>${T.chHouse}</b>ஆம் வீடு ${jkChip(T.chGood ? 1 : -1)}</div></div>
+      <div class="pch-card"><div class="pch-lbl">தாரா பலம் (இன்று)</div>
+        <div class="pch-sub">${T.nakName} — <b>${T.cnt}</b>வது நட்சத்திரம்: <b>${T.taraName}</b> ${taraChip}</div></div></div>`;
+
+    // dasha
+    const tr = n => { const t = jkTransitOf(n, jd); return t ? ` · கோசாரம்: ${RASI[t.rasi]}, சந்திரனிலிருந்து ${t.hm}ஆம் வீடு ${jkChip(t.s)}` : ''; };
+    html += `<div class="pch-sec">தசா புத்தி (விம்சோத்தரி)</div><div class="pch-card">
+      <div class="pch-kv">
+        <span>தசை</span><span><b>${D.D.lord}</b> — ${jkDate(D.D.endMs)} வரை</span>
+        <span>புத்தி</span><span><b>${D.B.lord}</b> — ${jkDate(D.B.endMs)} வரை</span>
+        <span>அந்தரம்</span><span><b>${D.A.lord}</b> — ${jkDate(D.A.endMs)} வரை</span>
+        <span>அடுத்து</span><span>${D.D.lord}–<b>${D.nextB ? D.nextB.lord : D.nextD.lord}</b> புத்தி: ${D.nextB ? jkDate(D.nextB.startMs) + ' – ' + jkDate(D.nextB.endMs) : ''}</span>
+      </div>
+      ${jkNotesHtml(D.D.lord, 'தசா நாதன்')}${tr(D.D.lord) ? `<div class="pch-sub pch-dim" style="font-size:10.5px">${tr(D.D.lord).slice(3)}</div>` : ''}
+      ${D.B.lord !== D.D.lord ? jkNotesHtml(D.B.lord, 'புத்தி நாதன்') : ''}
+      ${D.nextB && D.nextB.lord !== D.B.lord ? jkNotesHtml(D.nextB.lord, 'அடுத்த புத்தி') : ''}
+    </div>`;
+
+    // gochara — challenges first
+    const gs = [...G].sort((a, b) => a.s - b.s);
+    html += `<div class="pch-sec">கோசாரம் (சந்திர ராசி ${RASI[N.moon.rasi]}யிலிருந்து)</div><div class="pch-card" style="padding-top:2px">`;
+    gs.forEach(g => {
+      html += `<div class="pch-gr"><b style="color:var(--gold-light)">${g.n}</b> ${RASI[g.rasi]} · ${g.hm}ஆம் வீடு <span class="pch-dim">(லக்னத்திலிருந்து ${g.hl})</span> ${jkChip(g.s)}
+        <div class="pch-sub pch-dim" style="font-size:10.5px">${g.txt}</div></div>`;
+    });
+    const sade = jkSadeSati(G[0].rasi);
+    if (sade) html += `<div class="pch-neg" style="margin-top:3px">${sade}</div>`;
+    html += `</div>`;
+
+    // upcoming changes (24 months)
+    const ev = [];
+    jkIngresses(jd, 24).forEach(e => ev.push({ ms: jkJdMs(e.jd), s: e.s,
+      h: `<b style="color:var(--gold-light)">${e.n}</b> → ${RASI[e.rasi]} · சந்திரனிலிருந்து ${e.hm}ஆம் வீடு ${jkChip(e.s)}<div class="pch-sub pch-dim" style="font-size:10.5px">${e.txt}</div>` }));
+    D.bukthis.forEach(b => { if (b.startMs > nowMs && b.startMs < nowMs + 24 * 30.4 * 864e5) {
+      const r = jkPlanetNotes(b.lord), first = r.neg[0] || r.pos[0] || '';
+      ev.push({ ms: b.startMs, s: 0, h: `<b style="color:var(--gold-light)">புத்தி மாற்றம்:</b> ${D.D.lord}–${b.lord}<div class="pch-sub pch-dim" style="font-size:10.5px">${b.lord}: ${first}</div>` });
+    } });
+    const rs = jkRahuMoonStar(jd);
+    if (rs && rs.enter < jd + 24 * 30.4) ev.push({ ms: jkJdMs(rs.enter), s: -1,
+      h: `<b style="color:var(--gold-light)">ராகு</b> உங்கள் ஜென்ம நட்சத்திரத்தில் (${mn.name}) நுழைகிறார் ${jkChip(-1)}<div class="pch-sub pch-dim" style="font-size:10.5px">${jkDate(jkJdMs(rs.enter))} – ${rs.exit ? jkDate(jkJdMs(rs.exit)) : ''}${rs.exact ? '; ஜென்ம சந்திரனை நேரடியாகக் கடக்கும் நாள்: ' + jkDate(jkJdMs(rs.exact)) : ''}</div>` });
+    ev.sort((a, b) => a.ms - b.ms);
+    html += `<div class="pch-sec">வரும் 24 மாத முக்கிய மாற்றங்கள்</div><div class="pch-card" style="padding-top:2px">`;
+    ev.slice(0, 16).forEach(e => { html += `<div class="pch-ev"><span class="pch-fd">${jkDate(e.ms)}</span><span>${e.h}</span></div>`; });
+    html += `</div>`;
+
+    // natal conditions — challenges first
+    html += `<div class="pch-sec">ஜாதக நிலைகள்</div><div class="pch-card">
+      <div class="pch-lbl" style="color:#FF9C9C">சவால்கள்</div>${S.neg.map(t => `<div class="pch-neg">${t}</div>`).join('')}
+      <div class="pch-lbl" style="color:#7BE3A4;margin-top:5px">சாதகங்கள்</div>${S.pos.map(t => `<div class="pch-pos">${t}</div>`).join('')}</div>`;
+
+    html += `<div class="pch-foot2">குறிப்பு: இவை பொது தசா/கோசார விதிகளையும் உங்கள் பிறப்பு ஜாதகத்தையும் அடிப்படையாகக் கொண்ட கணிப்புகள் (அஷ்டவர்க்கம், நவாம்சம், தனிப்பட்ட நிகழ்வுகள் சேர்க்கப்படவில்லை). ராகு/கேது: சராசரி (mean) நோடு கணக்கு. முக்கிய முடிவுகளுக்கு ஜோதிடரிடம் ஆலோசிக்கவும்.</div>`;
+    body.innerHTML = html;
+  } catch (e) {
+    body.innerHTML = `<div class="pch-card"><div class="pch-sub">ஜாதகம் கணக்கிட இயலவில்லை: ${e.message}</div></div>`;
+  }
 }
 
 
@@ -3220,7 +4158,7 @@ function renderTab7Score(containerId, baseData, transitPlanets, label, sublabel)
 // ═══════════════════════════════════════════════════
 // VERSION CONTROL
 // ═══════════════════════════════════════════════════
-const APP_VERSION = 'v5.4';
+const APP_VERSION = 'v5.5';
 const APP_DATE    = '20 Dec 2026';
 
 function initVersionDisplay() {
@@ -3321,6 +4259,26 @@ window.addEventListener('load', () => {
     <div class="list-modal-title" id="list-modal-title"></div>
     <div class="list-modal-close" onclick="closeListModal()">✕</div>
     <div class="list-grid" id="list-grid"></div>
+  </div>
+</div>
+
+
+<!-- PANCHANG POPUP (direct child of body so fixed positioning is never broken by transformed parents) -->
+<div class="pch-modal" id="pch-modal" onclick="if(event.target===this)closePanchang()">
+  <div class="pch-box">
+    <div class="pch-head">
+      <div>
+        <div class="pch-title" id="pch-title">🕉 இன்றைய பஞ்சாங்கம்</div>
+        <div class="pch-date" id="pch-date"></div>
+      </div>
+      <div class="pch-actions">
+        <span onclick="pchRefresh()" title="புதுப்பி">↺</span>
+        <span onclick="closePanchang()" title="மூடு">✕</span>
+      </div>
+    </div>
+    <div class="pch-tabs"><button id="pch-tab1" class="on" onclick="pchTab(1)">பஞ்சாங்கம்</button><button id="pch-tab2" onclick="pchTab(2)">என் ஜாதகப் பலன்</button></div>
+    <div class="pch-body" id="pch-body"></div>
+    <div class="pch-body" id="pch-body2" style="display:none"></div>
   </div>
 </div>
 
